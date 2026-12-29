@@ -34,6 +34,12 @@ a {
   background: var(--cream);
 }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
 .navbar {
   min-height: 82px;
 }
@@ -99,7 +105,7 @@ a {
   max-width: 760px;
   margin: 0 0 24px;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3.4rem, 8vw, 6.8rem);
+  font-size: clamp(2.8rem, 5.6vw, 5.2rem);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.055em;
@@ -156,35 +162,25 @@ a {
 .portrait-card {
   position: relative;
   min-height: 460px;
+  overflow: hidden;
   border-radius: 240px 240px 24px 24px;
   background: var(--sage);
 }
 
-.portrait-placeholder {
+.portrait-image {
   position: absolute;
-  inset: 42px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  border: 1px solid rgb(49 88 72 / 25%);
-  border-radius: 220px 220px 12px 12px;
-  color: var(--forest);
-  font-family: Georgia, serif;
-}
-
-.portrait-placeholder span {
-  font-size: 2.6rem;
-}
-
-.portrait-placeholder small {
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  bottom: 0;
+  left: 7.5%;
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .portrait-caption {
   position: absolute;
   right: 22px;
-  bottom: 20px;
+  bottom: 12px;
   color: var(--forest);
   font-family: Georgia, serif;
   font-size: 1.15rem;
@@ -247,6 +243,142 @@ a {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+}
+
+.carousel-controls {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.carousel-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-control-set {
+  display: none;
+  gap: 10px;
+}
+
+.carousel-control-set--01 {
+  display: flex;
+}
+
+.project-carousel:has(.carousel-state:checked) .carousel-control-set {
+  display: none;
+}
+
+.project-carousel:has(#carousel-step-01:checked) .carousel-control-set--01,
+.project-carousel:has(#carousel-step-02:checked) .carousel-control-set--02,
+.project-carousel:has(#carousel-step-03:checked) .carousel-control-set--03,
+.project-carousel:has(#carousel-step-04:checked) .carousel-control-set--04,
+.project-carousel:has(#carousel-step-05:checked) .carousel-control-set--05,
+.project-carousel:has(#carousel-step-06:checked) .carousel-control-set--06,
+.project-carousel:has(#carousel-step-07:checked) .carousel-control-set--07,
+.project-carousel:has(#carousel-step-08:checked) .carousel-control-set--08,
+.project-carousel:has(#carousel-step-09:checked) .carousel-control-set--09 {
+  display: flex;
+}
+
+.carousel-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.carousel-arrow:hover,
+.carousel-arrow:focus-visible {
+  border-color: var(--ink);
+  color: var(--white);
+  background: var(--ink);
+}
+
+.project-carousel:has(.carousel-state:focus-visible) .carousel-control-set:not([hidden]) .carousel-arrow {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.carousel-arrow.is-disabled {
+  color: #899198;
+  background: transparent;
+  cursor: default;
+}
+
+.carousel-next-link {
+  display: none;
+}
+
+.carousel-next-disabled {
+  display: grid;
+}
+
+.project-track {
+  overflow: hidden;
+}
+
+.project-track:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 4px;
+}
+
+.project-track .project-grid {
+  width: 100%;
+  grid-template-columns: none;
+  grid-template-rows: auto;
+  grid-auto-flow: column;
+  grid-auto-columns: 30%;
+  transition: transform 350ms ease;
+}
+
+.project-carousel:has(#carousel-step-01:checked) .project-grid {
+  transform: translateX(0);
+}
+
+.project-carousel:has(#carousel-step-02:checked) .project-grid {
+  transform: translateX(calc(-30% - 18px));
+}
+
+.project-carousel:has(#carousel-step-03:checked) .project-grid {
+  transform: translateX(calc(-60% - 36px));
+}
+
+.project-carousel:has(#carousel-step-04:checked) .project-grid {
+  transform: translateX(calc(-90% - 54px));
+}
+
+.project-carousel:has(#carousel-step-05:checked) .project-grid {
+  transform: translateX(calc(-120% - 72px));
+}
+
+.project-carousel:has(#carousel-step-06:checked) .project-grid {
+  transform: translateX(calc(-150% - 90px));
+}
+
+.project-carousel:has(#carousel-step-07:checked) .project-grid {
+  transform: translateX(calc(-170% - 144px));
+}
+
+.carousel-hint {
+  margin: 12px 0 0;
+  color: #66706a;
+  font-size: 0.9rem;
 }
 
 .project-card {
@@ -531,6 +663,18 @@ a {
   text-transform: uppercase;
 }
 
+.contact-direct .contact-label {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-direct .contact-label svg {
+  width: 18px;
+  height: 18px;
+}
+
 .contact-direct a {
   font-family: Georgia, serif;
   font-size: 1.15rem;
@@ -590,6 +734,55 @@ a {
     max-width: 420px;
     margin: 0 auto;
   }
+
+  .carousel-next-link {
+    display: grid;
+  }
+
+  .carousel-next-disabled {
+    display: none;
+  }
+
+  .project-track .project-grid {
+    grid-auto-columns: 43%;
+  }
+
+  .project-carousel:has(#carousel-step-02:checked) .project-grid {
+    transform: translateX(calc(-43% - 18px));
+  }
+
+  .project-carousel:has(#carousel-step-03:checked) .project-grid {
+    transform: translateX(calc(-86% - 36px));
+  }
+
+  .project-carousel:has(#carousel-step-04:checked) .project-grid {
+    transform: translateX(calc(-129% - 54px));
+  }
+
+  .project-carousel:has(#carousel-step-05:checked) .project-grid {
+    transform: translateX(calc(-172% - 72px));
+  }
+
+  .project-carousel:has(#carousel-step-06:checked) .project-grid {
+    transform: translateX(calc(-215% - 90px));
+  }
+
+  .project-carousel:has(#carousel-step-07:checked) .project-grid {
+    transform: translateX(calc(-258% - 108px));
+  }
+
+  .project-carousel:has(#carousel-step-08:checked) .project-grid {
+    transform: translateX(calc(-287% - 144px));
+  }
+
+  .project-carousel:has(#carousel-step-08:checked) .carousel-control-set--08 .carousel-next-link,
+  .project-carousel:has(#carousel-step-09:checked) .carousel-control-set--09 {
+    display: none;
+  }
+
+  .project-carousel:has(#carousel-step-08:checked) .carousel-control-set--08 .carousel-next-disabled {
+    display: grid;
+  }
 }
 
 @media (max-width: 767px) {
@@ -617,6 +810,54 @@ a {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-track .project-grid {
+    grid-auto-columns: 78%;
+  }
+
+  .project-carousel:has(#carousel-step-02:checked) .project-grid {
+    transform: translateX(calc(-78% - 18px));
+  }
+
+  .project-carousel:has(#carousel-step-03:checked) .project-grid {
+    transform: translateX(calc(-156% - 36px));
+  }
+
+  .project-carousel:has(#carousel-step-04:checked) .project-grid {
+    transform: translateX(calc(-234% - 54px));
+  }
+
+  .project-carousel:has(#carousel-step-05:checked) .project-grid {
+    transform: translateX(calc(-312% - 72px));
+  }
+
+  .project-carousel:has(#carousel-step-06:checked) .project-grid {
+    transform: translateX(calc(-390% - 90px));
+  }
+
+  .project-carousel:has(#carousel-step-07:checked) .project-grid {
+    transform: translateX(calc(-468% - 108px));
+  }
+
+  .project-carousel:has(#carousel-step-08:checked) .project-grid {
+    transform: translateX(calc(-546% - 126px));
+  }
+
+  .project-carousel:has(#carousel-step-09:checked) .project-grid {
+    transform: translateX(calc(-602% - 144px));
+  }
+
+  .project-carousel:has(#carousel-step-08:checked) .carousel-control-set--08 .carousel-next-link {
+    display: grid;
+  }
+
+  .project-carousel:has(#carousel-step-08:checked) .carousel-control-set--08 .carousel-next-disabled {
+    display: none;
+  }
+
+  .project-carousel:has(#carousel-step-09:checked) .carousel-control-set--09 {
+    display: flex;
   }
 
   .project-card {
@@ -661,7 +902,7 @@ a {
   }
 
   .hero h1 {
-    font-size: clamp(3.2rem, 16vw, 5rem);
+    font-size: clamp(2.8rem, 11vw, 4rem);
   }
 
   .hero-actions {
