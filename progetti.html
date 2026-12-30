@@ -19,10 +19,11 @@
     <nav class="navbar navbar-expand-md" aria-label="Navigazione principale">
       <div class="container">
         <a class="navbar-brand brand-mark" href="index.html" aria-label="Eleonora, pagina iniziale">E</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation"
-          aria-controls="main-navigation" aria-expanded="false" aria-label="Apri menu">
+        <input class="navbar-menu-toggle" type="checkbox" id="main-navigation-toggle"
+          aria-controls="main-navigation" aria-label="Mostra o nascondi il menu di navigazione">
+        <label class="navbar-toggler" for="main-navigation-toggle" aria-hidden="true">
           <span class="navbar-toggler-icon"></span>
-        </button>
+        </label>
         <div class="collapse navbar-collapse justify-content-start" id="main-navigation">
           <ul class="navbar-nav align-items-md-center gap-md-3">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -59,7 +60,7 @@
             <p class="project-category">Advanced Analytics</p>
             <h3>Modelli e serie temporali</h3>
             <p>Ho analizzato dati commerciali e di vendita per individuare fattori economici rilevanti, classificare la qualità dei prodotti e prevedere l’evoluzione degli utili nel tempo tramite modelli di regressione, classificazione e serie temporali.</p>
-            <a href="https://github.com/EleonoraSpa/advanced-analytics" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/advanced-analytics" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -67,7 +68,7 @@
             <p class="project-category">Data Manipulation</p>
             <h3>Analisi e visualizzazione dati</h3>
             <p>Ho pulito e normalizzato oltre 35.000 recensioni alberghiere, unificando scale di valutazione diverse e analizzando distribuzioni, rating e anomalie attraverso statistiche descrittive e visualizzazioni.</p>
-            <a href="https://github.com/EleonoraSpa/data-manipulation-visualization" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/data-manipulation-visualization" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -75,7 +76,7 @@
             <p class="project-category">Data Studio</p>
             <h3>Divario di genere nel mondo accademico</h3>
             <p>Ho sviluppato report visuali per confrontare distribuzione degli studenti, genere, provenienza geografica e posizione universitaria, trasformando i dati in mappe e grafici leggibili.</p>
-            <a href="https://github.com/EleonoraSpa/data-studio" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/data-studio" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -83,7 +84,7 @@
             <p class="project-category">Fondamenti di sviluppo</p>
             <h3>Logica di un sistema di prenotazione</h3>
             <p>Ho analizzato la logica di prenotazione di Moove, rappresentando il processo con diagrammi di flusso, tavole di verità e pseudocodice, e verificandolo attraverso casi di test.</p>
-            <a href="https://github.com/EleonoraSpa/fondamenti-sviluppo" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/fondamenti-sviluppo" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -91,7 +92,7 @@
             <p class="project-category">Introduzione allo sviluppo</p>
             <h3>Hotel Pomelia</h3>
             <p>Ho realizzato la landing page di Hotel Pomelia con HTML e CSS, organizzando contenuti, gerarchia visiva e call to action per raccontare ospitalità sostenibile, servizi ed esperienze in Sicilia.</p>
-            <a href="https://github.com/EleonoraSpa/introduzione-sviluppo" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/introduzione-sviluppo" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -99,7 +100,7 @@
             <p class="project-category">Machine Learning</p>
             <h3>Titanic e Diabetes</h3>
             <p>Ho costruito due pipeline di machine learning: un modello di classificazione per prevedere la sopravvivenza dei passeggeri del Titanic e modelli di regressione, tra cui Ridge e Random Forest, per stimare la progressione del diabete.</p>
-            <a href="https://github.com/EleonoraSpa/machine-learning" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/machine-learning" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -107,7 +108,7 @@
             <p class="project-category">NumPy</p>
             <h3>Organizzazione automatica dei file</h3>
             <p>Ho sviluppato uno script CLI che identifica automaticamente i file tramite estensione, li organizza in cartelle tematiche e registra nome, tipo e dimensione in un recap CSV.</p>
-            <a href="https://github.com/EleonoraSpa/numpy-file-organizer" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/numpy-file-organizer" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -115,7 +116,7 @@
             <p class="project-category">Python</p>
             <h3>Catalogo viaggi interattivo</h3>
             <p>Ho realizzato un’applicazione da terminale per consultare e inserire viaggi, validando categoria, destinazione, durata, prezzo, destinatari e impatto ambientale.</p>
-            <a href="https://github.com/EleonoraSpa/python-travel-project" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/python-travel-project" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="project-card">
@@ -123,7 +124,7 @@
             <p class="project-category">Tableau</p>
             <h3>Analisi del catalogo Netflix</h3>
             <p>Ho analizzato oltre 8.800 titoli Netflix per identificare trend, mercati, generi e audience. Ho creato una dashboard interattiva che supporta una proposta strategica per un nuovo show multiculturale orientato a inclusione e sostenibilità.</p>
-            <a href="https://github.com/EleonoraSpa/tableau-netflix" target="_blank" rel="noopener">Visita repository <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/EleonoraSpa/tableau-netflix" target="_blank" rel="noopener">Esplora il progetto su GitHub <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -136,7 +137,7 @@
         <a class="brand-mark" href="index.html">E</a>
         <p>Eleonora · Test Analyst & AI Learner</p>
         <div class="footer-links">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/EleonoraSpa" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="contattami.html">Contatti</a>
         </div>
       </div>
@@ -144,6 +145,5 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -42,6 +42,23 @@ a {
   min-height: 82px;
 }
 
+.navbar-menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.navbar-menu-toggle:focus-visible + .navbar-toggler {
+  outline: 2px solid $forest;
+  outline-offset: 3px;
+}
+
 .brand-mark {
   display: inline-grid;
   width: 44px;
@@ -891,6 +908,10 @@ a {
 
   .navbar-collapse {
     padding: 12px 0 18px;
+  }
+
+  .navbar-menu-toggle:checked ~ .navbar-collapse {
+    display: block;
   }
 
   .nav-link.active::after {
